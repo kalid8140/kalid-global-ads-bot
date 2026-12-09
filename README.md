@@ -1,17 +1,56 @@
-# KALID GLOBAL ADS BOT
+# KALID PRIVATE SMM TEST BOT (`@KalidSMMBot`)
 
-Multilingual (Afaan Oromoo, Amharic, English) Social Media Advertising & Marketing Service Telegram Bot built with **Python 3.12**, **aiogram 3.x**, **aiohttp**, **Supabase**, and **YouTube Data API v3**.
+Private, owner-only Telegram SMM workflow testing, URL validation, project management, and order simulation bot built with **Python 3.12**, **aiogram 3.x**, **Supabase**, and **Render**.
 
-## Features
-- **Trilingual Interface (`om`, `am`, `en`)**: Persistent per-user language preference saved in Supabase.
-- **Social Media Advertising Catalog**: Legitimate promotional campaigns across Telegram, Instagram, TikTok, YouTube, Facebook, and Google Ads.
-- **Custom Advertisement & YouTube Upload Engine**: Preserves Shorts & Normal YouTube video packages, duration pricing, Google OAuth2 connection (`/youtube_connect`), and one-click admin video publishing.
-- **Wallet & Payment Verification**: Supports CBE Bank, Telebirr, USDT TRC20, and USDT BEP20 with receipt uploads and atomic Supabase wallet/payment approval functions.
-- **Referral System**: Unique `ref_USERID` invite links with anti-self-referral and single-reward enforcement.
-- **Admin Control Panel (`/admin`)**: Manage orders, verify payments, adjust wallets, add/edit/toggle services, configure referral rewards, and broadcast announcements.
+> **Important Notice:** This bot is strictly locked to `ADMIN_ID`. All order volumes, delivery percentages, and metrics are labeled `[TEST DATA]` for local workflow, pricing, and reporting tests only.
 
-## Quick Setup
-1. Create a new project in [Supabase](https://supabase.com) and run `supabase_setup.sql` in the SQL Editor.
-2. Add all environment variables from `.env.example` into your Render service (`https://kalid-global-ads-bot.onrender.com`).
-3. Deploy from `https://github.com/kalid8140/kalid-global-ads-bot`.
-4. Send `/youtube_connect` to your bot as Admin to authorize YouTube uploads and save `YOUTUBE_REFRESH_TOKEN` in Render.
+---
+
+## 1. Create Supabase Tables
+
+1. Open your **Supabase Dashboard** -> **SQL Editor** -> **New Query**.
+2. Copy the entire contents of `supabase_setup.sql` and click **Run**.
+3. Verify that all 7 tables are created under **Table Editor**:
+   - `smm_admin_settings`
+   - `smm_testing_projects`
+   - `smm_platform_links`
+   - `smm_test_services`
+   - `smm_simulated_orders`
+   - `smm_test_history`
+   - `smm_analytics_snapshots`
+
+---
+
+## 2. Create GitHub Repository & Upload Files
+
+1. Create a new **Private** GitHub repository named `kalid-private-smm-bot`.
+2. Add the following 5 files to the root of the repository:
+   - `main.py`
+   - `requirements.txt`
+   - `supabase_setup.sql`
+   - `.env.example`
+   - `README.md`
+
+---
+
+## 3. Deploy Continuously on Render
+
+1. Log in to **Render** -> **New +** -> **Web Service**.
+2. Connect your `kalid-private-smm-bot` GitHub repository.
+3. Configure the service:
+   - **Runtime:** Python 3 (set `PYTHON_VERSION` = `3.12.7` in Environment Variables)
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `python main.py`
+4. Add the required **Environment Variables** in Render:
+   - `BOT_TOKEN` — Telegram bot token for `@KalidSMMBot` from `@BotFather`
+   - `ADMIN_ID` — Your numeric Telegram user ID
+   - `SUPABASE_URL` — Your Supabase Project URL
+   - `SUPABASE_SERVICE_ROLE_KEY` — Your Supabase `service_role` secret key
+   - `BASE_URL` — Your Render service URL (e.g., `https://kalid-private-smm-bot.onrender.com`)
+5. Click **Create Web Service**.
+
+---
+
+## 4. Connect Main Bot (`@KalidGlobalAdsBot`)
+
+The updated `main.py` for `@KalidGlobalAdsBot` adds the **`🧪 Private SMM Test`** inline URL button (`https://t.me/KalidSMMBot`) inside `/admin` and `/menu` (shown exclusively to `ADMIN_ID` so public customers are unaffected while all existing features remain intact).
