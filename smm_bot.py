@@ -95,10 +95,11 @@ class PrivateAdminOnlyMiddleware(BaseMiddleware):
                     pass
             elif isinstance(event, Message):
                 try:
-                    await event.answer(
-                        "⛔ <b>PRIVATE BOT — ACCESS DENIED</b>
+                    await message.answer(
+    "⛔ <b>PRIVATE BOT — ACCESS DENIED</b>\n\n"
+    "You are not authorized to use this bot."
+)
 
-"
                         "<b>KALID PRIVATE SMM TEST BOT</b> (@KalidSMMBot) is strictly for private owner use.
 "
                         "Public registration and external orders are disabled."
